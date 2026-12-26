@@ -1,0 +1,103 @@
+:root {
+  --bg-slate: #0b0f19;
+  --bg-card: #131a2e;
+  --gold: #f59e0b;
+  --gold-hover: #d97706;
+  --text-muted-light: #cbd5e1;
+  --border-gold: rgba(245, 158, 11, 0.24);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-slate);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.store-nav {
+  background-color: rgba(11, 15, 25, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.gold-text {
+  color: var(--gold) !important;
+}
+
+.text-muted-light {
+  color: var(--text-muted-light);
+}
+
+.gold-pill {
+  background-color: rgba(245, 158, 11, 0.16);
+  color: var(--gold);
+  border: 1px solid var(--border-gold);
+  padding: 0.45rem 0.8rem;
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  color: var(--bg-slate);
+  border: none;
+  font-weight: 600;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background-color: var(--gold-hover);
+  color: var(--bg-slate);
+}
+
+.btn-outline-gold {
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.btn-outline-gold:hover,
+.filter-btn.active {
+  background-color: var(--gold);
+  color: var(--bg-slate);
+}
+
+.highlight-box,
+.store-card,
+.product-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 0.85rem;
+}
+
+.product-img {
+  height: 185px;
+  object-fit: cover;
+  border-top-left-radius: 0.85rem;
+  border-top-right-radius: 0.85rem;
+}
+
+.promo-alert {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+  border: 1px solid var(--border-gold);
+}
+
+.store-input {
+  background-color: var(--bg-slate);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.store-input:focus {
+  background-color: var(--bg-slate);
+  color: #ffffff;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.2);
+}
+
+#cartDrawer .list-group-item {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.12);
+}
