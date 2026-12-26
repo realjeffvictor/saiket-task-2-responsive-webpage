@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ochanya's Storefront | Responsive Landing Page</title>
+
+  <!-- Bootstrap 5 CSS for responsive grid and components -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Custom Midnight Slate + Radiant Gold styling -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top store-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold gold-text" href="#">OCHANYA MART</a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <!-- Toggle button for slide-over cart summary -->
+        <button
+          id="cartToggleBtn"
+          class="btn btn-gold btn-sm px-3"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#cartDrawer"
+          aria-controls="cartDrawer"
+        >
+          Cart (<span id="cartCount">0</span>)
+        </button>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#storeNav"
+          aria-controls="storeNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="storeNav">
+        <ul class="navbar-nav ms-auto me-lg-3 gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#featured">Featured</a></li>
+          <li class="nav-item"><a class="nav-link" href="#catalog">Catalog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#newsletter">Alerts</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="featured" class="hero-banner py-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge gold-pill mb-3">SaiKet Systems Intern • Task 2</span>
+          <h1 class="display-5 fw-bold text-white mb-3">
+            Crafted Essentials, Delivered Fast.
+          </h1>
+          <p class="lead text-muted-light mb-4">
+            A responsive e-commerce landing page built with HTML, Bootstrap, and
+            vanilla JavaScript—featuring category filtering, a live cart drawer,
+            and promo/newsletter validation.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#catalog" class="btn btn-gold px-4 py-2">Shop Catalog</a>
+            <button id="promoToggleBtn" class="btn btn-outline-gold px-4 py-2" type="button">
+              Show Flash Offer
+            </button>
+          </div>
+
+          <!-- Toggleable flash offer banner -->
+          <div id="promoBanner" class="alert promo-alert mt-4 d-none" role="status">
+            <strong>Weekend Drop:</strong> Use code <code>SAIKET15</code> for 15% off sample orders.
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="highlight-box p-4 rounded-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="small gold-text fw-semibold">BESTSELLER SPOTLIGHT</span>
+              <span class="badge bg-dark text-warning border border-warning-subtle">In Stock</span>
+            </div>
+            <img
+              src="https://placehold.co/640x360/131a2e/F59E0B?text=Signature+Box+Set"
+              alt="Signature Box Set preview"
+              class="img-fluid rounded-3 mb-3 w-100 object-fit-cover"
+              style="height: 210px;"
+            />
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="text-white mb-0">Signature Bundle</h5>
+                <small class="text-muted-light">Curated daily essentials</small>
+              </div>
+              <span class="fs-5 fw-bold gold-text">$45</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product Catalog Section -->
+  <section id="catalog" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+          <h2 class="fw-bold text-white mb-1">Featured Catalog</h2>
+          <p class="text-muted-light mb-0">Filter items and test adding to your cart.</p>
+        </div>
+
+        <!-- Category filter buttons -->
+        <div class="btn-group flex-wrap" role="group" aria-label="Product categories">
+          <button type="button" class="btn btn-sm btn-gold filter-btn active" data-category="all">All</button>
+          <button type="button" class="btn btn-sm btn-outline-gold filter-btn" data-category="pastries">Pastries</button>
+          <button type="button" class="btn btn-sm btn-outline-gold filter-btn" data-category="gear">Gear</button>
+          <button type="button" class="btn btn-sm btn-outline-gold filter-btn" data-category="bundles">Bundles</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter / Checkout Inquiry Section -->
+  <section id="newsletter" class="py-5 border-top border-secondary-subtle">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="card store-card p-4 p-md-5">
+            <h2 class="fw-bold text-white mb-2">Get Drop Alerts</h2>
+            <p class="text-muted-light mb-4">
+              Subscribe with JavaScript form validation for restocks and promo codes.
+            </p>
+
+            <div id="formStatus" class="alert d-none" role="alert"></div>
+
+            <form id="newsletterForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="customerName" class="form-label text-white">Name</label>
+                  <input type="text" id="customerName" class="form-control store-input" placeholder="Your name" />
+                  <div class="invalid-feedback">Enter at least 2 characters.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="customerEmail" class="form-label text-white">Email</label>
+                  <input type="email" id="customerEmail" class="form-control store-input" placeholder="you@example.com" />
+                  <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+              </div>
+
+              <div class="form-check mt-3 mb-4">
+                <input class="form-check-input" type="checkbox" id="agreeTerms" />
+                <label class="form-check-label text-muted-light small" for="agreeTerms">
+                  Send me launch updates and seasonal offers.
+                </label>
+                <div class="invalid-feedback">Please confirm to subscribe.</div>
+              </div>
+
+              <button type="submit" class="btn btn-gold w-100 py-2 fw-semibold">
+                Join Drop List
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+    <div class="offcanvas-header border-bottom border-secondary-subtle">
+      <h5 class="offcanvas-title gold-text" id="cartDrawerLabel">Your Cart</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <ul id="cartItemsList" class="list-group list-group-flush flex-grow-1 mb-3"></ul>
+      <div class="border-top border-secondary-subtle pt-3">
+        <div class="d-flex justify-content-between mb-3">
+          <span class="text-muted-light">Subtotal</span>
+          <strong class="gold-text fs-5">$<span id="cartTotal">0.00</span></strong>
+        </div>
+        <button id="clearCartBtn" class="btn btn-outline-light w-100 mb-2" type="button">
+          Clear Cart
+        </button>
+        <button id="checkoutDemoBtn" class="btn btn-gold w-100" type="button">
+          Demo Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-4 text-center text-muted-light small">
+    <div class="container">
+      &copy; <span id="year"></span> Ochanya Mart • SaiKet Systems Task 2 Submission
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
