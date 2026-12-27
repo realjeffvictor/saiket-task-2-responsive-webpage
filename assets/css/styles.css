@@ -1,10 +1,13 @@
 :root {
-  --bg-slate: #0b0f19;
-  --bg-card: #131a2e;
-  --gold: #f59e0b;
-  --gold-hover: #d97706;
-  --text-muted-light: #cbd5e1;
-  --border-gold: rgba(245, 158, 11, 0.24);
+  --primary-red: #d90404;
+  --dark-red: #b80000;
+  --page-bg: #f5f5f5;
+  --card-bg: #ffffff;
+  --green-banner: #0a7a00;
+  --cream-bar: #fff8ee;
+  --text-dark: #1f1f1f;
+  --text-muted: #6b7280;
+  --border-light: #e8e8e8;
 }
 
 html {
@@ -12,92 +15,341 @@ html {
 }
 
 body {
-  background-color: var(--bg-slate);
-  color: #ffffff;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text-dark);
+  font-family: Arial, Helvetica, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 .store-nav {
-  background-color: rgba(11, 15, 25, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border-gold);
+  background: linear-gradient(180deg, var(--primary-red) 0%, var(--dark-red) 100%);
+  border: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
-.gold-text {
-  color: var(--gold) !important;
+.store-nav .navbar-brand,
+.store-nav .nav-link,
+.store-nav .navbar-toggler {
+  color: #ffffff !important;
+}
+
+.store-nav .nav-link {
+  position: relative;
+  font-weight: 700;
+  padding-inline: 0.25rem;
+}
+
+.store-nav .nav-link:hover,
+.store-nav .nav-link:focus,
+.store-nav .nav-link.active {
+  color: #ffffff;
+}
+
+.store-nav .nav-link.active::after,
+.store-nav .nav-link:hover::after {
+  content: "";
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0;
+  left: 0.25rem;
+  height: 3px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.store-nav .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.gold-text,
+.gold-text.text-white {
+  color: var(--primary-red) !important;
 }
 
 .text-muted-light {
-  color: var(--text-muted-light);
+  color: var(--text-muted) !important;
+}
+
+.hero-banner {
+  background: linear-gradient(180deg, var(--primary-red) 0%, var(--dark-red) 100%);
+  color: #ffffff;
+}
+
+.hero-banner h1,
+.hero-banner .lead,
+.hero-banner .text-muted-light {
+  color: #ffffff !important;
 }
 
 .gold-pill {
-  background-color: rgba(245, 158, 11, 0.16);
-  color: var(--gold);
-  border: 1px solid var(--border-gold);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
   padding: 0.45rem 0.8rem;
 }
 
 .btn-gold {
-  background-color: var(--gold);
-  color: var(--bg-slate);
+  background: var(--primary-red);
+  color: #ffffff;
   border: none;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .btn-gold:hover,
-.btn-gold:focus {
-  background-color: var(--gold-hover);
-  color: var(--bg-slate);
+.btn-gold:focus,
+.filter-btn.active {
+  background: var(--dark-red);
+  color: #ffffff;
 }
 
 .btn-outline-gold {
-  color: var(--gold);
-  border: 1px solid var(--gold);
+  color: var(--primary-red);
+  border: 1px solid var(--primary-red);
+  background: #ffffff;
+  font-weight: 700;
 }
 
-.btn-outline-gold:hover,
-.filter-btn.active {
-  background-color: var(--gold);
-  color: var(--bg-slate);
+.btn-outline-gold:hover {
+  background: var(--primary-red);
+  color: #ffffff;
+  border-color: var(--primary-red);
 }
 
 .highlight-box,
-.store-card,
-.product-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-gold);
-  border-radius: 0.85rem;
+.store-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
-.product-img {
-  height: 185px;
-  object-fit: cover;
-  border-top-left-radius: 0.85rem;
-  border-top-right-radius: 0.85rem;
+.highlight-box h5,
+.highlight-box small,
+.store-card h2,
+.store-card p,
+.store-card label {
+  color: var(--text-dark) !important;
+}
+
+.highlight-box .text-muted-light,
+.store-card .text-muted-light {
+  color: var(--text-muted) !important;
+}
+
+.hero-banner .highlight-box .text-muted-light {
+  color: var(--text-muted) !important;
+}
+
+#catalog {
+  margin: 10px 0;
+  background: var(--page-bg);
+}
+
+#catalog .container {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+#catalog h2,
+#catalog h5,
+#catalog .card-title {
+  color: var(--text-dark) !important;
+}
+
+.filter-btn {
+  border-radius: 999px !important;
+  margin: 0.15rem;
+}
+
+.filter-btn.active {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+  box-shadow: none;
 }
 
 .promo-alert {
-  background-color: rgba(245, 158, 11, 0.12);
-  color: #fde68a;
-  border: 1px solid var(--border-gold);
+  background: var(--green-banner);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.promo-alert code {
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+}
+
+.trust-bar,
+.info-bar,
+.delivery-bar {
+  background: var(--cream-bar);
+  border-radius: 10px;
+}
+
+.product-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.product-img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  border: none;
+}
+
+.product-card .card-body {
+  background: var(--card-bg);
+}
+
+.product-card .card-title {
+  color: var(--text-dark);
+}
+
+.product-card .gold-text,
+.product-card .price,
+.product-card .current-price {
+  color: var(--primary-red) !important;
+  font-weight: 800;
+}
+
+.old-price,
+.original-price {
+  color: #777777;
+  text-decoration: line-through;
+}
+
+.discount,
+.discount-label,
+.sale-badge {
+  background: #ff5a1f;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.store-card {
+  background: var(--card-bg);
 }
 
 .store-input {
-  background-color: var(--bg-slate);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
 }
 
 .store-input:focus {
-  background-color: var(--bg-slate);
+  background: #ffffff;
+  color: var(--text-dark);
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 0.2rem rgba(217, 4, 4, 0.12);
+}
+
+.search-bar,
+.search-form,
+form[role="search"] {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.search-bar input,
+.search-form input,
+input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  outline: none;
+}
+
+.search-bar button,
+.search-form button,
+.search-button,
+.btn-search {
+  margin: 4px;
+  border: none;
+  border-radius: 999px;
+  background: #000000;
   color: #ffffff;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.2);
+  padding: 0.55rem 1rem;
+  font-weight: 700;
+}
+
+#newsletter {
+  margin: 10px 0;
+  border: none !important;
+  background: var(--page-bg);
+}
+
+#cartDrawer {
+  background: #ffffff !important;
+  color: var(--text-dark);
+}
+
+#cartDrawer .offcanvas-header,
+#cartDrawer .border-top {
+  border-color: var(--border-light) !important;
+}
+
+#cartDrawer .btn-close {
+  filter: none;
 }
 
 #cartDrawer .list-group-item {
-  background-color: transparent;
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: var(--text-dark);
+  border-color: var(--border-light);
+}
+
+footer {
+  background: var(--card-bg);
+  color: var(--text-muted) !important;
+  border-top: 1px solid var(--border-light);
+}
+
+@media (max-width: 575.98px) {
+  .store-nav .container {
+    padding-inline: 0.75rem;
+  }
+
+  .hero-banner {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  #catalog .container {
+    border-radius: 8px;
+  }
+
+  #productGrid {
+    --bs-gutter-x: 0.75rem;
+    --bs-gutter-y: 0.75rem;
+  }
+
+  .product-img {
+    height: 210px;
+  }
+
+  .highlight-box {
+    border-radius: 8px;
+  }
 }
