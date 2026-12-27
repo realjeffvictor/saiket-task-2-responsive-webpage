@@ -66,38 +66,51 @@ document.addEventListener("DOMContentLoaded", () => {
   const termsInput = document.getElementById("agreeTerms");
   const formStatus = document.getElementById("formStatus");
   const yearEl = document.getElementById("year");
+  const heroSearchForm = document.getElementById("heroSearchForm");
+  const heroSearchInput = document.getElementById("heroSearchInput");
+  const heroCategoryChips = document.querySelectorAll(".hero-category-chip");
+
+  let activeCategory = "all";
+  let searchQuery = "";
 
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Render catalog cards by category
-  const renderProducts = (category = "all") => {
-    const filtered = category === "all"
-      ? products
-      : products.filter((item) => item.category === category);
+  // Render catalog cards by category and optional name search
+  const renderProducts = (category = activeCategory, query = searchQuery) => {
+    activeCategory = category;
+    searchQuery = query.trim().toLowerCase();
 
-    productGrid.innerHTML = filtered.map((item) => `
-      <div class="col-sm-6 col-lg-4">
-        <div class="card product-card h-100">
-          <img src="${item.img}" alt="${item.name}" class="product-img w-100" />
-          <div class="card-body d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-start mb-1">
-              <h5 class="card-title text-white mb-0">${item.name}</h5>
-              <span class="fw-bold gold-text">$${item.price}</span>
+    const filtered = products.filter((item) => {
+      const matchesCategory = category === "all" || item.category === category;
+      const matchesSearch = !searchQuery || item.name.toLowerCase().includes(searchQuery);
+      return matchesCategory && matchesSearch;
+    });
+
+    productGrid.innerHTML = filtered.length
+      ? filtered.map((item) => `
+          <div class="col-sm-6 col-lg-4">
+            <div class="card product-card h-100">
+              <img src="${item.img}" alt="${item.name}" class="product-img w-100" />
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                  <h5 class="card-title text-white mb-0">${item.name}</h5>
+                  <span class="fw-bold gold-text">$${item.price}</span>
+                </div>
+                <p class="card-text text-muted-light small flex-grow-1">${item.desc}</p>
+                <button
+                  type="button"
+                  class="btn btn-gold btn-sm mt-2 add-to-cart-btn"
+                  data-id="${item.id}"
+                >
+                  Add to Cart
+                </button>
+              </div>
             </div>
-            <p class="card-text text-muted-light small flex-grow-1">${item.desc}</p>
-            <button
-              type="button"
-              class="btn btn-gold btn-sm mt-2 add-to-cart-btn"
-              data-id="${item.id}"
-            >
-              Add to Cart
-            </button>
           </div>
-        </div>
-      </div>
-    `).join("");
+        `).join("")
+      : `<div class="col-12"><p class="text-muted text-center py-4 mb-0">No products found.</p></div>`;
   };
 
   // Update cart badge, drawer rows, and subtotal
@@ -143,8 +156,42 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       btn.classList.add("active", "btn-gold");
       btn.classList.remove("btn-outline-gold");
-      renderProducts(btn.dataset.category);
+      activeCategory = btn.dataset.category;
+      renderProducts(activeCategory, searchQuery);
+
+      heroCategoryChips.forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.category === activeCategory);
+      });
     });
+  });
+
+  // Hero category chips
+  heroCategoryChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      heroCategoryChips.forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      activeCategory = chip.dataset.category;
+      renderProducts(activeCategory, searchQuery);
+
+      filterButtons.forEach((btn) => {
+        const isActive = btn.dataset.category === activeCategory;
+        btn.classList.toggle("active", isActive);
+        btn.classList.toggle("btn-gold", isActive);
+        btn.classList.toggle("btn-outline-gold", !isActive);
+      });
+    });
+  });
+
+  // Hero search form: live filtering and submit handling
+  heroSearchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    searchQuery = heroSearchInput.value.trim();
+    renderProducts(activeCategory, searchQuery);
+  });
+
+  heroSearchInput.addEventListener("input", () => {
+    searchQuery = heroSearchInput.value.trim();
+    renderProducts(activeCategory, searchQuery);
   });
 
   // Add to cart delegation
@@ -184,10 +231,9 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCartUI();
   });
 
-  // Toggle flash offer banner
+  // Today's Deals scrolls to the flash sale banner
   promoToggleBtn.addEventListener("click", () => {
-    const isHidden = promoBanner.classList.toggle("d-none");
-    promoToggleBtn.textContent = isHidden ? "Show Flash Offer" : "Hide Flash Offer";
+    promoBanner.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   // Newsletter validation
