@@ -56,56 +56,77 @@
   </nav>
 
   <!-- Hero Section -->
-  <header id="featured" class="hero-banner py-5">
-    <div class="container py-4">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-7">
-          <span class="badge gold-pill mb-3">SaiKet Systems Intern • Task 2</span>
-          <h1 class="display-5 fw-bold text-white mb-3">
-            Crafted Essentials, Delivered Fast.
+  <header id="featured" class="hero-banner">
+    <div class="container hero-container">
+      <div class="row">
+        <div class="col-12 col-lg-8">
+          <h1 class="hero-headline fw-bold text-white mb-2">
+            Everything You Need, For Less.
           </h1>
-          <p class="lead text-muted-light mb-4">
-            A responsive e-commerce landing page built with HTML, Bootstrap, and
-            vanilla JavaScript—featuring category filtering, a live cart drawer,
-            and promo/newsletter validation.
+          <p class="hero-subtext mb-3">
+            Shop quality essentials at prices that will surprise you. Fast delivery, easy returns, and pay on delivery available.
           </p>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="#catalog" class="btn btn-gold px-4 py-2">Shop Catalog</a>
-            <button id="promoToggleBtn" class="btn btn-outline-gold px-4 py-2" type="button">
-              Show Flash Offer
-            </button>
-          </div>
 
-          <!-- Toggleable flash offer banner -->
-          <div id="promoBanner" class="alert promo-alert mt-4 d-none" role="status">
-            <strong>Weekend Drop:</strong> Use code <code>SAIKET15</code> for 15% off sample orders.
-          </div>
-        </div>
-
-        <div class="col-lg-5">
-          <div class="highlight-box p-4 rounded-4">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <span class="small gold-text fw-semibold">BESTSELLER SPOTLIGHT</span>
-              <span class="badge bg-dark text-warning border border-warning-subtle">In Stock</span>
-            </div>
-            <img
-              src="https://placehold.co/640x360/131a2e/F59E0B?text=Signature+Box+Set"
-              alt="Signature Box Set preview"
-              class="img-fluid rounded-3 mb-3 w-100 object-fit-cover"
-              style="height: 210px;"
+          <form id="heroSearchForm" class="hero-search mb-2" role="search">
+            <input
+              id="heroSearchInput"
+              type="search"
+              aria-label="Search products"
+              placeholder="Search products, brands and more..."
             />
-            <div class="d-flex justify-content-between align-items-center">
-              <div>
-                <h5 class="text-white mb-0">Signature Bundle</h5>
-                <small class="text-muted-light">Curated daily essentials</small>
-              </div>
-              <span class="fs-5 fw-bold gold-text">$45</span>
-            </div>
+            <button id="heroSearchBtn" type="submit">Search</button>
+          </form>
+
+          <div class="hero-category-row mb-3" aria-label="Product categories">
+            <button type="button" class="hero-category-chip active" data-category="all">All</button>
+            <button type="button" class="hero-category-chip" data-category="pastries">Fashion</button>
+            <button type="button" class="hero-category-chip" data-category="gear">Electronics</button>
+            <button type="button" class="hero-category-chip" data-category="bundles">Home</button>
+            <button type="button" class="hero-category-chip" data-category="bundles">Beauty</button>
+          </div>
+
+          <div class="hero-actions d-flex flex-wrap gap-2">
+            <a href="#catalog" class="btn hero-primary-btn px-4 py-2">Shop Now</a>
+            <a id="promoToggleBtn" href="#promoBanner" class="btn hero-secondary-btn px-4 py-2">Today's Deals</a>
+          </div>
+
+          <div class="hero-trust-row mt-3">
+            <span>✓ Free delivery over ₦20,000</span>
+            <span>✓ Pay on delivery</span>
+            <span>✓ 7-day returns</span>
           </div>
         </div>
       </div>
     </div>
   </header>
+
+  <section class="sales-showcase">
+    <div class="container">
+      <div id="promoBanner" class="flash-sale-banner" role="status">
+        🔥 FLASH SALE • Up to 40% Off Today Only
+      </div>
+
+      <div class="bestseller-card highlight-box p-4 rounded-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="small gold-text fw-semibold">BESTSELLER SPOTLIGHT</span>
+          <span class="badge bg-dark text-warning border border-warning-subtle">In Stock</span>
+        </div>
+        <img
+          src="https://placehold.co/640x360/131a2e/F59E0B?text=Signature+Box+Set"
+          alt="Signature Box Set preview"
+          class="img-fluid rounded-3 mb-3 w-100 object-fit-cover"
+          style="height: 210px;"
+        />
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="text-dark mb-0">Signature Bundle</h5>
+            <small class="text-muted">Curated daily essentials</small>
+          </div>
+          <span class="fs-5 fw-bold gold-text">$45</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Product Catalog Section -->
   <section id="catalog" class="py-5">
@@ -200,7 +221,8 @@
   <!-- Footer -->
   <footer class="py-4 text-center text-muted-light small">
     <div class="container">
-      &copy; <span id="year"></span> Ochanya Mart • SaiKet Systems Task 2 Submission
+      <div>&copy; <span id="year"></span> Ochanya Mart</div>
+      <div class="mt-1">Built by Jeff Victor for SaiKet Systems Internship, Task 2</div>
     </div>
   </footer>
 
