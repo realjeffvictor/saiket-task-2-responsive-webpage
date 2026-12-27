@@ -69,12 +69,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const heroSearchForm = document.getElementById("heroSearchForm");
   const heroSearchInput = document.getElementById("heroSearchInput");
   const heroCategoryChips = document.querySelectorAll(".hero-category-chip");
+  const dealCountdown = document.getElementById("dealCountdown");
 
   let activeCategory = "all";
   let searchQuery = "";
 
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
+  }
+
+  // Count down to the next local midnight for the featured flash deal.
+  if (dealCountdown) {
+    const updateDealCountdown = () => {
+      const now = new Date();
+      const midnight = new Date(now);
+      midnight.setHours(24, 0, 0, 0);
+      const secondsLeft = Math.max(0, Math.floor((midnight - now) / 1000));
+      const hours = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
+      const minutes = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
+      const seconds = String(secondsLeft % 60).padStart(2, "0");
+      dealCountdown.textContent = `Ends in ${hours}:${minutes}:${seconds}`;
+    };
+
+    updateDealCountdown();
+    window.setInterval(updateDealCountdown, 1000);
   }
 
   // Render catalog cards by category and optional name search
@@ -147,6 +165,15 @@ document.addEventListener("DOMContentLoaded", () => {
     cartTotal.textContent = subtotal.toFixed(2);
   };
 
+  const addProductToCart = (productId) => {
+    const product = products.find((item) => item.id === productId);
+    if (!product) return;
+
+    const existing = cart.get(productId);
+    cart.set(productId, { product, qty: existing ? existing.qty + 1 : 1 });
+    updateCartUI();
+  };
+
   // Filter buttons toggle
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -199,14 +226,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const button = event.target.closest(".add-to-cart-btn");
     if (!button) return;
 
-    const id = Number(button.dataset.id);
-    const product = products.find((p) => p.id === id);
-    if (!product) return;
-
-    const existing = cart.get(id);
-    cart.set(id, { product, qty: existing ? existing.qty + 1 : 1 });
-    updateCartUI();
+    addProductToCart(Number(button.dataset.id));
   });
+
+  document.querySelectorAll(".hero-deal-card .add-to-cart-btn, .bestseller-card .add-to-cart-btn")
+    .forEach((button) => {
+      button.addEventListener("click", () => addProductToCart(Number(button.dataset.id)));
+    });
 
   // Remove item from cart
   cartItemsList.addEventListener("click", (event) => {
