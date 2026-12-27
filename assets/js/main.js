@@ -256,7 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     formStatus.className = "alert alert-success";
-    formStatus.textContent = `Subscribed ${nameInput.value.trim()} for drop alerts.`;
+    formStatus.textContent = `You're in, ${nameInput.value.trim()}! 🎉 Watch your inbox for flash sales and exclusive deals from Olohi Mart.`;
     form.reset();
     [nameInput, emailInput, termsInput].forEach((el) => el.classList.remove("is-invalid"));
   });
