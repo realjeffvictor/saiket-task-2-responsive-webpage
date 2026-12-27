@@ -58,8 +58,8 @@
   <!-- Hero Section -->
   <header id="featured" class="hero-banner">
     <div class="container hero-container">
-      <div class="row">
-        <div class="col-12 col-lg-8">
+      <div class="hero-layout">
+        <div class="hero-copy">
           <h1 class="hero-headline fw-bold text-white mb-2">
             Everything You Need, For Less.
           </h1>
@@ -96,6 +96,25 @@
             <span>✓ 7-day returns</span>
           </div>
         </div>
+
+        <article class="hero-deal-card">
+          <span class="deal-discount-badge">-40% TODAY</span>
+          <img
+            src="https://placehold.co/600x360/131a2e/F59E0B?text=Hosting+Bundle"
+            alt="Weekend Hosting Bundle"
+            class="hero-deal-image"
+          />
+          <div class="deal-eyebrow">🔥 FLASH DEAL</div>
+          <h2 class="deal-product-name">Weekend Hosting Bundle</h2>
+          <div class="deal-price-row">
+            <span class="deal-old-price">$125</span>
+            <span class="deal-current-price">$75</span>
+          </div>
+          <p class="deal-urgency">Flash Sale ends soon. Limited stock available.</p>
+          <p id="dealCountdown" class="deal-countdown" aria-live="off"></p>
+          <button type="button" class="deal-cta add-to-cart-btn" data-id="3">Grab This Deal</button>
+          <span class="deal-social-proof">⭐ 4.8 | 2k+ sold</span>
+        </article>
       </div>
     </div>
   </header>
@@ -106,25 +125,37 @@
         🔥 FLASH SALE • Up to 40% Off Today Only
       </div>
 
-      <div class="bestseller-card highlight-box p-4 rounded-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <span class="small gold-text fw-semibold">BESTSELLER SPOTLIGHT</span>
-          <span class="badge bg-dark text-warning border border-warning-subtle">In Stock</span>
+      <article class="bestseller-card highlight-box">
+        <div class="spotlight-image-wrap">
+          <img
+            src="https://placehold.co/600x360/131a2e/F59E0B?text=Hosting+Bundle"
+            alt="Weekend Hosting Bundle"
+            class="spotlight-image"
+          />
+          <span class="spotlight-image-badge">-40%</span>
         </div>
-        <img
-          src="https://placehold.co/640x360/131a2e/F59E0B?text=Signature+Box+Set"
-          alt="Signature Box Set preview"
-          class="img-fluid rounded-3 mb-3 w-100 object-fit-cover"
-          style="height: 210px;"
-        />
-        <div class="d-flex justify-content-between align-items-center">
-          <div>
-            <h5 class="text-dark mb-0">Signature Bundle</h5>
-            <small class="text-muted">Curated daily essentials</small>
+        <div class="spotlight-details">
+          <div class="spotlight-eyebrow">BESTSELLER SPOTLIGHT</div>
+          <span class="spotlight-stock-badge">In Stock</span>
+          <h2 class="spotlight-title">Weekend Hosting Bundle</h2>
+          <p class="spotlight-description">Snacks, serveware, and table accents in one kit.</p>
+          <p class="spotlight-rating">⭐⭐⭐⭐⭐ 4.8 (2,300+ reviews)</p>
+          <div class="spotlight-price-row">
+            <span class="spotlight-current-price">$75</span>
+            <span class="spotlight-old-price">$125</span>
+            <span class="spotlight-discount">-40%</span>
           </div>
-          <span class="fs-5 fw-bold gold-text">$45</span>
+          <div class="stock-progress" role="progressbar" aria-label="Limited stock" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78">
+            <span></span>
+          </div>
+          <p class="stock-caption">Hurry, only a few left at this price.</p>
+          <div class="spotlight-actions">
+            <button type="button" class="spotlight-add add-to-cart-btn" data-id="3">Add to Cart</button>
+            <a class="spotlight-view" href="#catalog">View Details</a>
+          </div>
+          <p class="spotlight-trust">✓ Free delivery over ₦20,000 &nbsp; ✓ Pay on delivery &nbsp; ✓ 7-day returns</p>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
