@@ -589,7 +589,7 @@ footer {
 
 .deal-product-name {
   margin: 3px 0 6px;
-  color: var(--text-dark);
+  color: #111111;
   font-size: 18px;
   font-weight: 800;
 }
@@ -825,18 +825,24 @@ footer {
   }
 
   .hero-layout {
+    display: grid;
     grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
     align-items: center;
     gap: 40px;
   }
 
   .hero-deal-card {
-    max-width: none;
-    margin: 0;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 0 0 auto;
+    padding: 16px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
   }
 
   .hero-deal-image {
-    height: 240px;
+    height: 220px;
   }
 
   .deal-social-proof {
