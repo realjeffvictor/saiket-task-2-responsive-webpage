@@ -1,14 +1,36 @@
-# Task 2: Responsive Web Page (E-Commerce Landing Page)
+# Task 2: Responsive E-Commerce Landing Page
 
-Submitted for the **SaiKet Systems Full Stack Development Internship Program** (Reference: `SKS/A2/C182200`)[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span).
+**Repository:** `saiket-task-2-responsive-webpage`  
+**Program:** SaiKet Systems Full Stack Development Internship (`SKS/A2/C182200`)  
+**Live Demo:** [https://realjeffvictor.github.io/saiket-task-2-responsive-webpage/](https://realjeffvictor.github.io/saiket-task-2-responsive-webpage/)  
+**Video Demo (LinkedIn):** [https://lnkd.in/p/eePBHGXf](https://lnkd.in/p/eePBHGXf)
 
-## Overview
-A responsive e-commerce landing page built with HTML5, Bootstrap 5, and vanilla JavaScript[span_13](start_span)[span_13](end_span). Includes category filtering, a toggleable flash-offer banner, an offcanvas cart drawer, and client-side form validation[span_14](start_span)[span_14](end_span).
+## Tech Stack
+- **Markup:** HTML5 (semantic structure: `<nav>`, `<header>`, `<section>`, `<footer>`)
+- **Styling & Layout:**
+  - **Bootstrap 5.3.3** (CDN): Responsive grid system (`row`, `col-sm-6`, `col-lg-4`), sticky navbar, collapse menu, offcanvas drawer, alert utilities, and form validation classes (`is-invalid`, `invalid-feedback`)
+  - **CSS3:** Custom properties (`:root` variables for Midnight Slate `#0b0f19`, Card Surface `#131a2e`, and Radiant Gold `#f59e0b`), smooth scrolling, backdrop blur, and flexbox card alignment
+- **Scripting:** Vanilla JavaScript (ES6+)
+  - DOM manipulation and template literal rendering
+  - Event delegation (`productGrid`, `cartItemsList`)
+  - State management using JavaScript `Map` for cart items and quantities
+  - Regular expression (`/^[^\s@]+@[^\s@]+\.[^\s@]+$/`) email validation
+- **Hosting:** GitHub Pages (`main` branch, root directory)
 
-## How to Run Locally
-1. Clone or open the folder `saiket-task-2-responsive-webpage`.
-2. Open `index.html` in any browser (or use VS Code Live Server).
+## Core Implementation
+- **Dynamic Catalog Rendering:** Products are stored as an array of objects in `assets/js/main.js` and rendered into `#productGrid` based on the active category filter (`all`, `pastries`, `gear`, `bundles`).
+- **Cart State Management:** Uses a `Map` keyed by product `id` to track quantities, update the header badge (`#cartCount`), render line items inside the Bootstrap Offcanvas drawer (`#cartDrawer`), calculate subtotals (`toFixed(2)`), and handle item removal/clearing.
+- **UI Interactivity:** Toggleable flash-offer banner (`#promoToggleBtn` / `#promoBanner`) using Bootstrap's `d-none` utility class.
+- **Client-Side Form Validation:** Custom validation on `#newsletterForm` (`novalidate`) checking minimum name length, regex email format, and required terms checkbox before rendering status alerts.
 
-## Submission Notes
-- Keep each internship level in its own repository/folder[span_15](start_span)[span_15](end_span).
-- Include `#saiketsystems #saiket #saiketsys` when showcasing on LinkedIn[span_16](start_span)[span_16](end_span)[span_17](start_span)[span_17](end_span).
+## Project Structure
+```text
+saiket-task-2-responsive-webpage/
+├── index.html          # Semantic markup, Bootstrap 5 layout, offcanvas cart, form
+├── assets/
+│   ├── css/
+│   │   └── styles.css  # Custom CSS variables, theme overrides, responsive tweaks
+│   └── js/
+│       └── main.js     # Product data, Map cart state, DOM filtering, validation
+├── .gitignore
+└── README.md
